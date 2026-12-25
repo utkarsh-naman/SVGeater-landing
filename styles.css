@@ -76,6 +76,7 @@ ul { padding: 0; list-style: none; }
   letter-spacing: -.055em;
 }
 .brand-mark { flex: none; }
+.brand-wordmark { flex: none; width: auto; height: 18px; filter: brightness(0); }
 .product-label img { filter: brightness(0); }
 .nav-links { display: flex; align-items: center; gap: 4px; }
 .nav-links > a, .nav-dropdown > summary {
@@ -535,6 +536,7 @@ ul { padding: 0; list-style: none; }
   .nav { grid-template-columns: 1fr auto auto; gap: 4px; padding-inline: 14px 6px; }
   .brand { font-size: 1.1rem; }
   .brand-mark { width: 23px; height: 23px; }
+  .brand-wordmark { height: 16px; }
   .nav-launch { min-height: 38px; padding-inline: 16px; }
   .menu-toggle {
     display: inline-flex;

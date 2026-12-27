@@ -455,39 +455,58 @@ ul { padding: 0; list-style: none; }
 .launch-dock span { font-size: 1.05rem; font-weight: 670; white-space: nowrap; }
 .launch-dock .pill { min-height: 42px; padding-inline: 19px; background: #fff; color: #111; }
 .launch-dock .pill:hover { background: #dedede; }
-.payment-dialog {
-  width: min(414px, calc(100% - 32px));
-  max-height: calc(100% - 32px);
-  overflow: auto;
-  padding: 31px 24px 25px;
-  border: 1px solid var(--line);
-  border-radius: 16px;
+.upi-dialog {
+  --scene-height: clamp(58px, min(21vw, 12dvh), 104px);
+  color-scheme: light;
+  width: min(calc(100% - 28px), 440px);
+  max-height: calc(100dvh - 28px);
+  padding: var(--scene-height) 0 0;
+  background: transparent;
+  border: 0;
+}
+.upi-panel {
+  position: relative;
+  padding: 30px clamp(18px, 5vw, 34px);
+  border: 1px solid #ddd;
+  border-radius: 20px;
   background: #fff;
-  color: var(--ink);
+  color: #151515;
   text-align: center;
 }
-.payment-dialog::backdrop { background: #000a; }
-.payment-dialog h2 { padding-inline: 24px; font-size: 1.55rem; }
-.payment-dialog p { margin: 10px 0 18px; color: var(--muted); line-height: 1.45; }
-.dialog-close { position: absolute; top: 8px; right: 8px; border: 0; background: none; color: inherit; font-size: 1.55rem; width: 44px; height: 44px; }
-.upi-qr { position: relative; isolation: isolate; width: min(230px, 100%); margin: 0 auto 18px; }
-.upi-code { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; -webkit-user-drag: auto; }
+.upi-dialog::backdrop { background: rgb(0 0 0 / 62%); backdrop-filter: blur(4px); }
+.upi-dialog h2 { margin: 0 18px 10px; font-size: clamp(22px, 5vw, 28px); }
+.upi-dialog p { margin: 0 0 16px; color: #5c5c5c; }
+.upi-close { position: absolute; inset: 8px 8px auto auto; width: 34px; height: 34px; color: inherit; font-size: 24px; }
+.upi-code { width: min(100%, 260px); margin: 0 auto 16px; border: 1px solid #dedede; border-radius: 9px; overflow: hidden; }
+.upi-code img { display: block; width: 100%; height: auto; }
+.upi-scene {
+  position: absolute;
+  inset: auto 0 100%;
+  height: var(--scene-height);
+  pointer-events: none;
+  z-index: 1;
+}
+.upi-scene > svg { position: absolute; height: 100%; width: auto; bottom: 0; }
+.upi-scene > svg + svg { left: 68%; height: 67%; }
 .upi-coin {
   position: absolute;
-  z-index: 1;
-  top: 50%;
+  top: 100%;
   left: 50%;
-  display: grid;
-  place-items: center;
-  width: min(34px, 15%);
+  translate: -50% -50%;
+  width: min(31px, 7.2%);
   aspect-ratio: 1;
-  border: 1px solid #d4d4d4;
   border-radius: 50%;
-  background: #fff;
-  transform: translate(-50%, -50%);
-  pointer-events: none;
 }
-.upi-coin img { width: 87.5%; height: auto; }
+.upi-coin svg { display: block; width: 100%; height: 100%; }
+.upi-coin.landed { background: white; padding: 2px; }
+.upi-dialog form { display: grid; gap: 8px; max-width: 260px; margin: auto; text-align: start; }
+.upi-dialog label { font-size: 14px; }
+.upi-dialog input { width: 100%; padding: 10px 12px; border: 1px solid #b8b8b8; border-radius: 7px; font: inherit; }
+.upi-pay { justify-self: center; min-width: 110px; margin-top: 6px; padding: 11px 20px; border-radius: 999px; background: #151515; color: #fff; }
+
+.upi-close, .upi-pay { border: 0; cursor: pointer; }
+.upi-close { background: transparent; }
+.upi-dialog input { user-select: text; -webkit-user-select: text; }
 
 @keyframes hero-zoom {
   from { scale: 1; }
@@ -592,5 +611,5 @@ ul { padding: 0; list-style: none; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; }
-  .nav-coin, .upi-coin { display: none; }
+  .nav-coin { display: none; }
 }

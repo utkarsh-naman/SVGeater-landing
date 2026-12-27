@@ -7,9 +7,10 @@
   <meta name="description" content="Create and preview vector animations with SVGeater, a browser-based SVG animation editor.">
   <title>SVGeater — SVG Animation Editor</title>
   <link rel="icon" href="./assets/favicon.svg?v=2" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css?v=17">
+  <link rel="stylesheet" href="./styles.css?v=18">
   <script src="./svg-protection.js" defer></script>
   <script src="./app.js?v=8" defer></script>
+  <script src="./upi-dialog.js?v=3" defer></script>
 </head>
 <body>
   <a draggable="false" class="skip-link" href="#main">Skip to content</a>
@@ -272,17 +273,21 @@
     <a draggable="false" class="pill primary-pill" href="https://app.svgeater.utnam.in/" target="_blank" rel="noopener">Launch App</a>
   </aside>
 
-  <dialog class="payment-dialog" id="upi-dialog" aria-labelledby="upi-title">
-    <form method="dialog"><button class="dialog-close" aria-label="Close UPI details">×</button></form>
+  <dialog class="upi-dialog" id="upi-dialog" aria-labelledby="upi-title">
+    <div class="upi-panel">
+    <div class="upi-scene" aria-hidden="true"></div>
+    <button class="upi-close" type="button" aria-label="Close donation dialog">×</button>
     <h2 id="upi-title">Donate with UPI</h2>
-    <p>Scan the QR code with your UPI app.</p>
-    <div class="upi-qr">
-      <img class="upi-code" src="./assets/donations/upi-payment.svg" width="990" height="990" alt="QR code for UPI donations" loading="lazy">
-      <span class="upi-coin" aria-hidden="true">
-        <img draggable="false" src="./assets/only-coin.svg" width="28" height="28" alt="">
-      </span>
+    <p>Scan the QR code or enter an amount to open your UPI app.</p>
+    <div class="upi-code">
+      <img src="./assets/donations/upi-payment.svg" width="990" height="990" alt="UPI payment QR code for Utkarsh Naman" loading="lazy" draggable="false">
     </div>
-    <a draggable="false" class="pill primary-pill" href="upi://pay?pa=utkarshnaman1%40oksbi&amp;pn=Utkarsh%20Naman">Scan to Pay</a>
+    <form class="upi-form">
+      <label for="upi-amount">Amount (₹)</label>
+      <input id="upi-amount" name="amount" type="number" inputmode="decimal" min=".01" step=".01" required>
+      <button class="upi-pay" type="submit">Pay</button>
+    </form>
+    </div>
   </dialog>
 </body>
 </html>
